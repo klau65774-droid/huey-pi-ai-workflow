@@ -1,0 +1,6 @@
+backend/upstream_baseline/** text eol=lf
+backend/huey_pi_workflow/** text eol=lf
+backend/docs/openapi.json text eol=lf
+benchmarks/run_sealed_benchmarks.py text eol=lf
+datasets/sample/** text eol=lf
+*.png binary

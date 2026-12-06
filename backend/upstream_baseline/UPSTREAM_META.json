@@ -1,0 +1,434 @@
+{
+  "repo": "https://github.com/coleifer/huey",
+  "owner": "coleifer",
+  "owner_type": "User",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2017 Charles Leifer",
+  "commit": "7ea73730b9b6d413effdd67880970eb3e674974c",
+  "short_commit": "7ea73730",
+  "commit_date": "2026-11-05",
+  "file_count": 70,
+  "total_bytes": 515249,
+  "files": [
+    {
+      "path": "huey/__init__.py",
+      "bytes": 673,
+      "sha256": "be41c4d5309202c4e3de41890b877b2b94b7ac7f021db1bd81147df10ac5088a",
+      "git_blob_sha1": "58291a7630faca6b1f599880b9bf9d7ae6b4d56a"
+    },
+    {
+      "path": "huey/api.py",
+      "bytes": 51933,
+      "sha256": "01981269abe2050b26287a1329a5a12fca1326ebeff0d4a96ffb03b01d3cef71",
+      "git_blob_sha1": "23fade685a9903220197cb5557be78431a586557"
+    },
+    {
+      "path": "huey/bin/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/bin/huey_consumer.py",
+      "bytes": 1514,
+      "sha256": "5917b3ad8782fc15ec84d47b88602ebd40d0c09f3178453f279e89f651aa1b59",
+      "git_blob_sha1": "0b9f037fc38615d2055ac1fdcc3903f1e9e6a61c"
+    },
+    {
+      "path": "huey/constants.py",
+      "bytes": 181,
+      "sha256": "c53378363469d0f50f7985f8a8a7ea01481dd1fc2566a6c013bcde1960ed21db",
+      "git_blob_sha1": "6c9fccbf43ae31616aa147cde2bcd3468842742f"
+    },
+    {
+      "path": "huey/consumer.py",
+      "bytes": 25014,
+      "sha256": "45476e913f83c80772f408e8088d2afd39229053702d5a19c3ff93d0e1568916",
+      "git_blob_sha1": "5d62c386e44e7519a8553fa260198c70edab5b57"
+    },
+    {
+      "path": "huey/consumer_options.py",
+      "bytes": 7979,
+      "sha256": "e76a0e0a49bfc2365ad9fd0c00df2e252d50294046a61c2f2f4a1e3eaecad6d2",
+      "git_blob_sha1": "18344fccb8b6a85e203f0ca2f9ffc59e968fd15e"
+    },
+    {
+      "path": "huey/contrib/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/asyncio.py",
+      "bytes": 2345,
+      "sha256": "170b697f2a1dc3a179d671e116a1f8edee5aa3dc55c681a5fae2b14e9f57a4fc",
+      "git_blob_sha1": "d165e06f720e8f59b4f31e8d001c2f45541183e6"
+    },
+    {
+      "path": "huey/contrib/djhuey/__init__.py",
+      "bytes": 5556,
+      "sha256": "78c70a5f703104b728fdf9fe1a0bdd7f2aa140d0ca699f9d53da688b8152fd9d",
+      "git_blob_sha1": "ebe683dd058ba81c2f14dd81c7689e00369c6d79"
+    },
+    {
+      "path": "huey/contrib/djhuey/management/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/djhuey/management/commands/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/djhuey/management/commands/create_huey_tables.py",
+      "bytes": 594,
+      "sha256": "fae5e7bd1a8107ca8aaecd7fc01bec9070861550780d8cecb55b8979a19a9f24",
+      "git_blob_sha1": "67320062bd2f7880eb4cbe6165206a814b6f2c0c"
+    },
+    {
+      "path": "huey/contrib/djhuey/management/commands/run_huey.py",
+      "bytes": 2452,
+      "sha256": "969fad475fb6169c345d51ff4a8b25e4733f20e8753d3f238a72ed382ce19a75",
+      "git_blob_sha1": "c5eb47ecd6921bc48dc9795ea338ac4715a0be5a"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/admin.py",
+      "bytes": 5663,
+      "sha256": "6e27fb0af815cb1aada9214c47b306d8eca0413c5d9c15e57a2c7af60bb7aca5",
+      "git_blob_sha1": "4886cdb0e69f6ae4aa27b14921216be78b033dcd"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/apps.py",
+      "bytes": 1641,
+      "sha256": "99f9fa3febb6c219989e78e6af405174aadf7a3329f83c2393660549a3dd36f6",
+      "git_blob_sha1": "7e0021197a5975245da2f214acd928f2d4e5fa44"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/migrations/0001_initial.py",
+      "bytes": 552,
+      "sha256": "63548c8df145b853a394a20d79803948be781e57e7c1737272b50be043216436",
+      "git_blob_sha1": "ee76cd8c8ac010f0b603715d4536abbfe41112fe"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/migrations/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/models.py",
+      "bytes": 260,
+      "sha256": "6b79f0c3c77217ed137732b50a6730c13733b29a7482af044bc7fee3a5878d2c",
+      "git_blob_sha1": "39be429661fa2c3eb6964da054268d17ce78bf5a"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templates/admin/hueystats/_content.html",
+      "bytes": 6608,
+      "sha256": "0907ccfb87fd5f21bda907b6e45e51dd0cd71e0646da5ec7da9ebe14ff5f19f3",
+      "git_blob_sha1": "c89aea0abde8829846ae03886010368098398530"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templates/admin/hueystats/_styles.html",
+      "bytes": 3579,
+      "sha256": "4e7b09c93628848114a5c28114dc23e8c623be8374ad325cd44853710546537b",
+      "git_blob_sha1": "ec3923123ca7e7a63b6648f3d3f10488d224ec71"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templates/admin/hueystats/dashboard.html",
+      "bytes": 1016,
+      "sha256": "e493036d8ffe9a65bec63cd268c67739a4612125bb55653b371905aa8eb1e2cb",
+      "git_blob_sha1": "76b5dd7af3426c80aa19f790a0fd7d17512ffa2f"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templates/admin/hueystats/events.html",
+      "bytes": 3487,
+      "sha256": "c78d22e2bf22d25694706a55a6101f563a3e404e2a8a3cea69c559f11eb0e88c",
+      "git_blob_sha1": "767aed45c5c511a9b3a721d8ffc4cde0b56eaf5e"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templatetags/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "huey/contrib/djhuey/stats/templatetags/hueystats.py",
+      "bytes": 2688,
+      "sha256": "1cf5e76398d81e73d97c64a3ac6845f7fe6aea062738b632af5ee753e228de0d",
+      "git_blob_sha1": "a904ae7bb504aa5d67136a88dceb0a77c0c05ab0"
+    },
+    {
+      "path": "huey/contrib/djhuey/tasks_backend.py",
+      "bytes": 7143,
+      "sha256": "7a6b901b1aaa57526c74019a9142ea2a649aa8d7e787836dbbb5bc1acec49b8e",
+      "git_blob_sha1": "1eb3584924c091b8a431def4dd730cef6871ebbc"
+    },
+    {
+      "path": "huey/contrib/flask_admin/__init__.py",
+      "bytes": 288,
+      "sha256": "b4618c328dd4df92e16b326a1cb784ddd586432470c1fb8a51497d9f7f77fa39",
+      "git_blob_sha1": "7649d2fab68c4acd4dbcd291754d3d59dba46583"
+    },
+    {
+      "path": "huey/contrib/flask_admin/panel.py",
+      "bytes": 2638,
+      "sha256": "fd0cccabb68c0000f6d0d2d76e5a903812443ee1d7bb09c85b4b562b75eed17c",
+      "git_blob_sha1": "ef4c3f7a7ee58cf5a4802acab6f62e9d7c118f27"
+    },
+    {
+      "path": "huey/contrib/flask_admin/templates/admin/huey/_content.html",
+      "bytes": 8649,
+      "sha256": "24b459f69a427ed169e67036585178a66fb3dc89951bee33f8ac982d69d23df4",
+      "git_blob_sha1": "6a60a215eef7ae3d235cbb8d415e20811c6363cf"
+    },
+    {
+      "path": "huey/contrib/flask_admin/templates/admin/huey/_macros.html",
+      "bytes": 3271,
+      "sha256": "e710eaf436a85d88ff4b2595b75b77e4e26a39fd1ea9c8997d80222758fcf3df",
+      "git_blob_sha1": "e5aa818768b40b429b0a52f5d08e15669c3e03c3"
+    },
+    {
+      "path": "huey/contrib/flask_admin/templates/admin/huey/card.html",
+      "bytes": 1778,
+      "sha256": "f20de87c4f8fccff0a24f9c605846fe289d0f38fb6245e04a5b05ad57b18db87",
+      "git_blob_sha1": "3549206099fbbd82fb980b134950c829ea8a69fc"
+    },
+    {
+      "path": "huey/contrib/flask_admin/templates/admin/huey/dashboard.html",
+      "bytes": 1656,
+      "sha256": "d6f38296c299c484e5ef3b272d091265b44bf51742888ead3d2420f3a2d8207c",
+      "git_blob_sha1": "2de4e14f6a6b4aaf2602872adc33de2e13a8a3d4"
+    },
+    {
+      "path": "huey/contrib/helpers.py",
+      "bytes": 3259,
+      "sha256": "df8afe13562b573c0a6dd8868e53e61844afe8aacbb3f85358a6cb4269136fb0",
+      "git_blob_sha1": "ee63e8e9dcc518daddd8bc4705010770900685de"
+    },
+    {
+      "path": "huey/contrib/mini.py",
+      "bytes": 4649,
+      "sha256": "831c0b0a0f6388ae705ea72c4fcf462b9328d128f6144bd6349eecdbb1c0f2e3",
+      "git_blob_sha1": "95150f1d9e5831fcc510ca17b13f66a85228a2a8"
+    },
+    {
+      "path": "huey/contrib/sql_huey.py",
+      "bytes": 10777,
+      "sha256": "efe2157dffc20094e6c7dec36c424b876c680da501775a4d468302acbc344a7b",
+      "git_blob_sha1": "862e959df7a963070ecfd958d1d21bf5d3aed792"
+    },
+    {
+      "path": "huey/contrib/stats.py",
+      "bytes": 16570,
+      "sha256": "b5858566146b27c1680aed67b733aacd8f275d9cce8ee87a9f64319aa380678a",
+      "git_blob_sha1": "91827e67e9085c59ab363b7c5e142f2465d34fa4"
+    },
+    {
+      "path": "huey/contrib/valkey_glide.py",
+      "bytes": 4664,
+      "sha256": "608a1718ed85fa5eb0233ff80debb096a5f0842ddc481e2dcdc998316a81f1f2",
+      "git_blob_sha1": "227ae2cbbc50f176d4a5d647e876d84cfcaf5dbc"
+    },
+    {
+      "path": "huey/exceptions.py",
+      "bytes": 1419,
+      "sha256": "8375eaf995bf8169f80629347a8f9afbd2201c9b985f921962ffd23aacd0d1bb",
+      "git_blob_sha1": "a9a09fd04edc6ba5300ddec30f3a50faeab307d5"
+    },
+    {
+      "path": "huey/registry.py",
+      "bytes": 4508,
+      "sha256": "db8351cf06b8768c48016e03f2df28ad9c07074c7cc8726aa92e68c0058c22a8",
+      "git_blob_sha1": "b88645ad79b33b369c13f05eec8fd3e16299322e"
+    },
+    {
+      "path": "huey/serializer.py",
+      "bytes": 2919,
+      "sha256": "65824eb13eb0917a1264676c6f4aae2ae2bcd7ff66abd4cf3ad5d619cb6a8246",
+      "git_blob_sha1": "6790b39da74942252b7ebfc3616600bcaf14f37a"
+    },
+    {
+      "path": "huey/signals.py",
+      "bytes": 1609,
+      "sha256": "8908893e33a7e10256c30816656a1d4da4e4c8143f4581efbead615b77125ab7",
+      "git_blob_sha1": "a98cf1aed24e91a5a8fad241bd32ecc2b7da5b77"
+    },
+    {
+      "path": "huey/storage.py",
+      "bytes": 58991,
+      "sha256": "48fc84f5b9e808063787836a6017c80882b0218409f5ed28a1d042d6175b5b88",
+      "git_blob_sha1": "5f5d0ddb3ff01f12bc180c59e845f6950fc6b9fb"
+    },
+    {
+      "path": "huey/tests/__init__.py",
+      "bytes": 689,
+      "sha256": "91b39c58f1f0908926c66d08f5239b091b89ca209875ee2644e6550f2f4570b5",
+      "git_blob_sha1": "e0a2a02822230e69d98c9b99db4ecb252778a72a"
+    },
+    {
+      "path": "huey/tests/__main__.py",
+      "bytes": 115,
+      "sha256": "6455024e548d0e07e4d7979be039f9e07625497f9efbd81f9b170e3b1811d88e",
+      "git_blob_sha1": "f427ef0952e57248cc1b40585d38185ab1a647a7"
+    },
+    {
+      "path": "huey/tests/base.py",
+      "bytes": 1705,
+      "sha256": "fc24d7395eb973d9f8f8c425b68dfce95675456683f00aa55bf8677f00924cfa",
+      "git_blob_sha1": "5ae135365ad4e883b9dfecd36172fbc3114b4dcb"
+    },
+    {
+      "path": "huey/tests/test_api.py",
+      "bytes": 106843,
+      "sha256": "be2d6745f026bea8c642f076a22f51ba6f77f3c24972720cadf8c52764c59b8e",
+      "git_blob_sha1": "6614fcc55bd93fffa55580f0c384a422ee4a5b04"
+    },
+    {
+      "path": "huey/tests/test_asyncio.py",
+      "bytes": 1430,
+      "sha256": "45d4dca180fd24a63cf4f2eff6864052754fd7943486f4ecaba9fbac021d07e1",
+      "git_blob_sha1": "6414065fde14a94453fa5d915b93bcf2da3ee2aa"
+    },
+    {
+      "path": "huey/tests/test_consumer.py",
+      "bytes": 18914,
+      "sha256": "1d5c2d69ecb0d5ef4b29d61ca5c71ffdcd49f819d6445cf8c7f6f3550ce88cea",
+      "git_blob_sha1": "5d806fcd16912fa2e795fb43059bd9bf417bf7fd"
+    },
+    {
+      "path": "huey/tests/test_crontab.py",
+      "bytes": 7137,
+      "sha256": "f78a6a4159e4326547f723c55d94f21f88de3ef43c1be0ee8fd6e8a534223abb",
+      "git_blob_sha1": "e73357069afbdd9bf8baf2c3af524dbfafa9686d"
+    },
+    {
+      "path": "huey/tests/test_django_tasks.py",
+      "bytes": 8165,
+      "sha256": "ec9d66ffdc7ee90926588f4f68f452df5f948b51e32ec9122daba33b5310b71e",
+      "git_blob_sha1": "f2f7402923e96d3276755e47165f8730e523c678"
+    },
+    {
+      "path": "huey/tests/test_helpers.py",
+      "bytes": 4299,
+      "sha256": "89a6e4259295a2cc58f3609d231ff1231ae5789bbbde95e38ac0c417dc4591bf",
+      "git_blob_sha1": "4bdf657107d75f755a65bc70b17d82c7380f5545"
+    },
+    {
+      "path": "huey/tests/test_immediate.py",
+      "bytes": 8170,
+      "sha256": "3368ebe1e807d55f62488ac7d5e28becdf968c46590d52f67c7b3026457644d3",
+      "git_blob_sha1": "c3f316ad0932d16e6d26b3427a2d081346a42f43"
+    },
+    {
+      "path": "huey/tests/test_mini.py",
+      "bytes": 2601,
+      "sha256": "40adeefe191adfd37ed0b1dae0563a5d4fa97bac3533f10851eb9105f2c54570",
+      "git_blob_sha1": "136ebc3da0040294ceff6c5f2e516c14cd7625ec"
+    },
+    {
+      "path": "huey/tests/test_postgres.py",
+      "bytes": 4697,
+      "sha256": "c091f2d81ab8b60d657fbace88c0dd0ad4d3e344353a2c8cad5390f4279a517c",
+      "git_blob_sha1": "f389a8ae928d73de48bec1d4d11fba2775270636"
+    },
+    {
+      "path": "huey/tests/test_priority.py",
+      "bytes": 5049,
+      "sha256": "6e6b893b429df6591a0a782cd8701f549b3508c00b8d55efe21e50e5b5accb80",
+      "git_blob_sha1": "c0dd1afb901f77a85f9f978e5da1ba792a01d59f"
+    },
+    {
+      "path": "huey/tests/test_registry.py",
+      "bytes": 4321,
+      "sha256": "449842f01801f9227014f97bdc5cc9e753c95ef26e61d005687ec944ae702062",
+      "git_blob_sha1": "c22479e045ddf890ec28f16f34acbd769faf1ae4"
+    },
+    {
+      "path": "huey/tests/test_serializer.py",
+      "bytes": 1354,
+      "sha256": "92410cbecfff70faa0fae2538c9b8678b709df404d5bfcdf66c3c2d230090b76",
+      "git_blob_sha1": "baf38a177bac4038ba24a60c1a0cccb88bf94a28"
+    },
+    {
+      "path": "huey/tests/test_signals.py",
+      "bytes": 9470,
+      "sha256": "6a05f0e343032b7121a2d4cd6dea045bc9054a383cbbdb83172c8b72290eb167",
+      "git_blob_sha1": "a7f92fca7b129a3182bc0c622d44aa034cd5c52e"
+    },
+    {
+      "path": "huey/tests/test_sql_huey.py",
+      "bytes": 3806,
+      "sha256": "ccbee40c293c0d4ed74f81448be29e8f786d6344cce6732e36c0d809730eefe9",
+      "git_blob_sha1": "d15daf141bae099430940ccbbb4515166c3fe1d1"
+    },
+    {
+      "path": "huey/tests/test_stats.py",
+      "bytes": 18344,
+      "sha256": "093096f2b88ede32c6c5c05f4cd64d4477f423d829ed71d22f19016a394456ac",
+      "git_blob_sha1": "604e1b9b03b12ccf9d03d0d936448eb08b475ebb"
+    },
+    {
+      "path": "huey/tests/test_storage.py",
+      "bytes": 30327,
+      "sha256": "5bbe8be1882a1f6bd2fea5bea0a4c8108001897eb3db7a21b207c25853372cf0",
+      "git_blob_sha1": "dcf4ba63a0714fde8d753e6f517d1b0408e3adba"
+    },
+    {
+      "path": "huey/tests/test_utils.py",
+      "bytes": 4286,
+      "sha256": "a22c36dcb4a6e64fbb604cd0ffb27447baae8433f7b4f7c5ed560bf4cd4d6ce8",
+      "git_blob_sha1": "6498c00b7908f3cd33c3365542b7515cd24efc30"
+    },
+    {
+      "path": "huey/tests/test_wrappers.py",
+      "bytes": 2053,
+      "sha256": "eb9f14e1e581d3d4cfe554f1632fbc0f3b54d35bcbe8cf7ab08ce18b9e381665",
+      "git_blob_sha1": "463978e81869f8d8cf58c1b278e7280b7d4cabba"
+    },
+    {
+      "path": "huey/utils.py",
+      "bytes": 4215,
+      "sha256": "b36eda335c65ce3bf013d7dbf1dd51a5d6ca53f86409650e1bf404383545fd02",
+      "git_blob_sha1": "45c46135a8954f85115c992e36d38394be36c222"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1058,
+      "sha256": "a4b2c19135a1e6a43b661f5d817e28dc3f28b621ff969d870e47eb98adcd3250",
+      "git_blob_sha1": "6bd3561c694aa763d0f6527726d524305b4f46a5"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1226,
+      "sha256": "73cddfd511a02aa7d4fb2145391d054c7509cafaa1cea150650a1771e69bd6e7",
+      "git_blob_sha1": "0fc6a2d81d7c7fcc4439281201fb5f5dfd420bc3"
+    },
+    {
+      "path": "README.rst",
+      "bytes": 4664,
+      "sha256": "f68291dc623d4e8912efed5105672ec672ee07f3e4694563932757d62209a5f0",
+      "git_blob_sha1": "ec7a1bfff50748c4e7b93e837026840a56f3adc3"
+    },
+    {
+      "path": "runtests.py",
+      "bytes": 1594,
+      "sha256": "29af83a816bbb71a2cc4e320578d0eb1a274f9cbbebfb2dcfff3089f35458c02",
+      "git_blob_sha1": "f97060bf381f2a7fcb02a022c985990d76e48b9f"
+    },
+    {
+      "path": "setup.py",
+      "bytes": 194,
+      "sha256": "107d3155ed5f595ccf13343adee2d03f20a84feccff1a2ec084ddbf0c4bdaa93",
+      "git_blob_sha1": "3a5608820e7ad9b19a4707ad32ea558aea636f6e"
+    }
+  ]
+}

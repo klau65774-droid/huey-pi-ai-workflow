@@ -1,0 +1,282 @@
+/* Apple Human Interface Guidelines (macOS Sequoia / iOS 18) Design Tokens
+   with FOUC-free light-dark() & <meta name="color-scheme"> cascade */
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Apple Light Palette (apple.com / macOS System Grouped) */
+  --bg-canvas-light: #f5f5f7;
+  --bg-header-light: rgba(251, 251, 253, 0.78);
+  --bg-card-light: #ffffff;
+  --bg-elevated-light: #f2f2f7;
+  --bg-inset-light: #f7f7fa;
+  --bg-active-light: rgba(0, 113, 227, 0.085);
+  --bg-segment-track-light: rgba(118, 118, 128, 0.12);
+  --bg-segment-active-light: #ffffff;
+  --bg-hover-light: rgba(0, 0, 0, 0.035);
+
+  --border-subtle-light: rgba(0, 0, 0, 0.075);
+  --border-strong-light: rgba(0, 0, 0, 0.15);
+  --hairline-light: rgba(0, 0, 0, 0.06);
+
+  --shadow-card-light: 0 1px 2px rgba(0, 0, 0, 0.035), 0 8px 24px rgba(0, 0, 0, 0.035);
+  --shadow-card-hover-light: 0 2px 6px rgba(0, 0, 0, 0.05), 0 12px 30px rgba(0, 0, 0, 0.055);
+  --shadow-segment-light: 0 1px 3px rgba(0, 0, 0, 0.10), 0 1px 1px rgba(0, 0, 0, 0.04);
+  --specular-top-light: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --text-primary-light: #1d1d1f;
+  --text-secondary-light: #515154;
+  --text-muted-light: #6e6e73;
+
+  --accent-light: #0071e3;
+  --accent-hover-light: #0077ed;
+  --accent-soft-light: rgba(0, 113, 227, 0.10);
+  --accent-ring-light: rgba(0, 113, 227, 0.28);
+  --accent-ink-light: #ffffff;
+
+  --ok-light: #1d7f3a;
+  --ok-bar-light: #34c759;
+  --ok-bg-light: rgba(52, 199, 89, 0.12);
+  --ok-border-light: rgba(29, 127, 58, 0.22);
+
+  --danger-light: #c9182b;
+  --danger-headline-light: #d70015;
+  --danger-bar-light: #ff3b30;
+  --danger-bg-light: rgba(255, 59, 48, 0.10);
+  --danger-border-light: rgba(215, 0, 21, 0.22);
+
+  --warn-light: #ad4e00;
+  --warn-bar-light: #ff9500;
+  --warn-bg-light: rgba(255, 149, 0, 0.13);
+  --warn-border-light: rgba(173, 78, 0, 0.24);
+
+  --info-light: #0066cc;
+  --info-bar-light: #007aff;
+  --info-bg-light: rgba(0, 122, 255, 0.10);
+  --info-border-light: rgba(0, 113, 227, 0.22);
+
+  /* Apple Dark Palette (macOS Sequoia / iOS 18 Obsidian Graphite) */
+  --bg-canvas-dark: #000000;
+  --bg-header-dark: rgba(22, 22, 24, 0.76);
+  --bg-card-dark: #1c1c1e;
+  --bg-elevated-dark: #2c2c2e;
+  --bg-inset-dark: #141416;
+  --bg-active-dark: rgba(41, 151, 255, 0.15);
+  --bg-segment-track-dark: rgba(118, 118, 128, 0.24);
+  --bg-segment-active-dark: #3a3a3c;
+  --bg-hover-dark: rgba(255, 255, 255, 0.055);
+
+  --border-subtle-dark: rgba(255, 255, 255, 0.09);
+  --border-strong-dark: rgba(255, 255, 255, 0.18);
+  --hairline-dark: rgba(255, 255, 255, 0.075);
+
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover-dark: 0 4px 12px rgba(0, 0, 0, 0.55), 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-segment-dark: 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --specular-top-dark: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --text-primary-dark: #f5f5f7;
+  --text-secondary-dark: #a1a1a6;
+  --text-muted-dark: #8e8e93;
+
+  --accent-dark: #2997ff;
+  --accent-hover-dark: #47a6ff;
+  --accent-soft-dark: rgba(41, 151, 255, 0.16);
+  --accent-ring-dark: rgba(41, 151, 255, 0.35);
+  --accent-ink-dark: #ffffff;
+
+  --ok-dark: #30d158;
+  --ok-bar-dark: #30d158;
+  --ok-bg-dark: rgba(48, 209, 88, 0.14);
+  --ok-border-dark: rgba(48, 209, 88, 0.28);
+
+  --danger-dark: #ff6961;
+  --danger-headline-dark: #ff453a;
+  --danger-bar-dark: #ff453a;
+  --danger-bg-dark: rgba(255, 69, 58, 0.14);
+  --danger-border-dark: rgba(255, 69, 58, 0.30);
+
+  --warn-dark: #ffb340;
+  --warn-bar-dark: #ff9f0a;
+  --warn-bg-dark: rgba(255, 159, 10, 0.15);
+  --warn-border-dark: rgba(255, 159, 10, 0.30);
+
+  --info-dark: #64d2ff;
+  --info-bar-dark: #2997ff;
+  --info-bg-dark: rgba(41, 151, 255, 0.15);
+  --info-border-dark: rgba(41, 151, 255, 0.30);
+
+  /* Fallback tokens */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-header: var(--bg-header-light);
+  --bg-card: var(--bg-card-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --bg-inset: var(--bg-inset-light);
+  --bg-active: var(--bg-active-light);
+  --bg-segment-track: var(--bg-segment-track-light);
+  --bg-segment-active: var(--bg-segment-active-light);
+  --bg-hover: var(--bg-hover-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --hairline: var(--hairline-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-card-hover: var(--shadow-card-hover-light);
+  --shadow-segment: var(--shadow-segment-light);
+  --specular-top: var(--specular-top-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-ring: var(--accent-ring-light);
+  --accent-ink: var(--accent-ink-light);
+  --ok: var(--ok-light);
+  --ok-bar: var(--ok-bar-light);
+  --ok-bg: var(--ok-bg-light);
+  --ok-border: var(--ok-border-light);
+  --danger: var(--danger-light);
+  --danger-headline: var(--danger-headline-light);
+  --danger-bar: var(--danger-bar-light);
+  --danger-bg: var(--danger-bg-light);
+  --danger-border: var(--danger-border-light);
+  --warn: var(--warn-light);
+  --warn-bar: var(--warn-bar-light);
+  --warn-bg: var(--warn-bg-light);
+  --warn-border: var(--warn-border-light);
+  --info: var(--info-light);
+  --info-bar: var(--info-bar-light);
+  --info-bg: var(--info-bg-light);
+  --info-border: var(--info-border-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-header: var(--bg-header-dark);
+    --bg-card: var(--bg-card-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-inset: var(--bg-inset-dark);
+    --bg-active: var(--bg-active-dark);
+    --bg-segment-track: var(--bg-segment-track-dark);
+    --bg-segment-active: var(--bg-segment-active-dark);
+    --bg-hover: var(--bg-hover-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --hairline: var(--hairline-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-card-hover: var(--shadow-card-hover-dark);
+    --shadow-segment: var(--shadow-segment-dark);
+    --specular-top: var(--specular-top-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-ring: var(--accent-ring-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --ok: var(--ok-dark);
+    --ok-bar: var(--ok-bar-dark);
+    --ok-bg: var(--ok-bg-dark);
+    --ok-border: var(--ok-border-dark);
+    --danger: var(--danger-dark);
+    --danger-headline: var(--danger-headline-dark);
+    --danger-bar: var(--danger-bar-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --danger-border: var(--danger-border-dark);
+    --warn: var(--warn-dark);
+    --warn-bar: var(--warn-bar-dark);
+    --warn-bg: var(--warn-bg-dark);
+    --warn-border: var(--warn-border-dark);
+    --info: var(--info-dark);
+    --info-bar: var(--info-bar-dark);
+    --info-bg: var(--info-bg-dark);
+    --info-border: var(--info-border-dark);
+  }
+
+  /* Map <meta name="color-scheme"> back to CSS color-scheme so overrides cascade cleanly */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-card-hover: var(--shadow-card-hover-dark);
+    --shadow-segment: var(--shadow-segment-dark);
+    --specular-top: var(--specular-top-dark);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --shadow-card: var(--shadow-card-light);
+    --shadow-card-hover: var(--shadow-card-hover-light);
+    --shadow-segment: var(--shadow-segment-light);
+    --specular-top: var(--specular-top-light);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-inset: light-dark(var(--bg-inset-light), var(--bg-inset-dark));
+    --bg-active: light-dark(var(--bg-active-light), var(--bg-active-dark));
+    --bg-segment-track: light-dark(var(--bg-segment-track-light), var(--bg-segment-track-dark));
+    --bg-segment-active: light-dark(var(--bg-segment-active-light), var(--bg-segment-active-dark));
+    --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --hairline: light-dark(var(--hairline-light), var(--hairline-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-ring: light-dark(var(--accent-ring-light), var(--accent-ring-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --ok-bar: light-dark(var(--ok-bar-light), var(--ok-bar-dark));
+    --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+    --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-headline: light-dark(var(--danger-headline-light), var(--danger-headline-dark));
+    --danger-bar: light-dark(var(--danger-bar-light), var(--danger-bar-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --danger-border: light-dark(var(--danger-border-light), var(--danger-border-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --warn-bar: light-dark(var(--warn-bar-light), var(--warn-bar-dark));
+    --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+    --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+    --info: light-dark(var(--info-light), var(--info-dark));
+    --info-bar: light-dark(var(--info-bar-light), var(--info-bar-dark));
+    --info-bg: light-dark(var(--info-bg-light), var(--info-bg-dark));
+    --info-border: light-dark(var(--info-border-light), var(--info-border-dark));
+  }
+
+  /* Apple SF Pro / SF Mono Typography & Continuous Radii */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sheet: 20px;
+  --radius-tile: 14px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  /* Apple Motion Physics */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 340ms;
+
+  accent-color: var(--accent);
+}

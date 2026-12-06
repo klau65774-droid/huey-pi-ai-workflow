@@ -1,0 +1,75 @@
+{
+  "id": "ram_4gb_model_slot_guard",
+  "title": "4GB RAM Model-Slot Guard (huey/consumer.py:86)",
+  "category": "memory_governor",
+  "upstream_ref": "huey/consumer.py:86-145",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "cam_capture",
+      "label": "CamFrame",
+      "kind": "sensor_ingest",
+      "ram_mb": 160,
+      "duration_ms": 3.5,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.5
+    },
+    {
+      "id": "vision_det",
+      "label": "VisionONNX",
+      "kind": "tiny_inference",
+      "ram_mb": 960,
+      "duration_ms": 19.0,
+      "priority": "high",
+      "model_slot": "slot_vision_onnx",
+      "depends_on": [
+        "cam_capture"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": 0.61,
+      "thermal_delta_c": 3.2
+    },
+    {
+      "id": "slm_reason",
+      "label": "SLM-Q4",
+      "kind": "heavy_inference",
+      "ram_mb": 1820,
+      "duration_ms": 42.0,
+      "priority": "normal",
+      "model_slot": "slot_slm_q4",
+      "depends_on": [
+        "cam_capture"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 4.8
+    },
+    {
+      "id": "merge_alert",
+      "label": "AlertOut",
+      "kind": "safety_actuator",
+      "ram_mb": 180,
+      "duration_ms": 3.1,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "vision_det",
+        "slm_reason"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.4
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 61.0,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 2
+  }
+}

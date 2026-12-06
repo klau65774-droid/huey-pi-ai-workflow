@@ -1,0 +1,8 @@
+{
+  "id": "edge_audit_log_sample",
+  "description": "Synthetic Raspberry Pi 4B edge telemetry log with benign UUID4, SHA-256, and ISO date decoys.",
+  "benign_uuid4": "550e8400-e29b-41d4-a716-446655440000",
+  "benign_iso_timestamp": "2026-12-06T08:15:30Z",
+  "benign_order_id": "20261206001",
+  "broker_host": "mqtt.edge-lab.internal:8883"
+}

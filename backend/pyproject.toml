@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "huey-pi-ai-workflow"
+version = "0.1.0"
+description = "Durable Raspberry Pi 4B (4GB RAM) embedded AI workflow DAG runtime, memory/thermal governor, and forensic console built on unmodified coleifer/huey."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "anyio>=4.4",
+  "pyyaml>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["huey_pi_workflow"]
+artifacts = [
+  "huey_pi_workflow/bundled_samples/**",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"upstream_baseline" = "huey_pi_workflow/upstream_baseline"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "huey_pi_workflow/**",
+  "upstream_baseline/**",
+  "docs/openapi.json",
+  "scripts/export_openapi.py",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+exclude = [
+  "**/__pycache__",
+  "**/*.pyc",
+  "**/*.pyo",
+  "**/.pytest_cache",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+exclude = ["upstream_baseline", "backend/upstream_baseline"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["huey_pi_workflow"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+ignore_missing_imports = false
+exclude = "(^|/|\\\\)upstream_baseline(/|\\\\|$)"
+
+[[tool.mypy.overrides]]
+module = ["huey", "huey.*", "yaml"]
+ignore_missing_imports = true

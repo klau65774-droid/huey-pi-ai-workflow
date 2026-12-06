@@ -1,0 +1,106 @@
+{
+  "id": "confidence_cascade_dag",
+  "title": "Confidence Cascade DAG (huey/api.py:895)",
+  "category": "dag_routing",
+  "upstream_ref": "huey/api.py:517-519,895-899",
+  "expected_upstream_status": "FAILED",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "frame_in",
+      "label": "FrameIn",
+      "kind": "sensor_ingest",
+      "ram_mb": 150,
+      "duration_ms": 3.2,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.4
+    },
+    {
+      "id": "tiny_cls",
+      "label": "TinyVLM",
+      "kind": "tiny_inference",
+      "ram_mb": 540,
+      "duration_ms": 12.4,
+      "priority": "high",
+      "model_slot": "slot_tiny_vlm",
+      "depends_on": [
+        "frame_in"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": 0.91,
+      "thermal_delta_c": 1.8
+    },
+    {
+      "id": "heavy_vlm",
+      "label": "[Fallback]",
+      "kind": "heavy_inference",
+      "ram_mb": 1850,
+      "duration_ms": 64.0,
+      "priority": "normal",
+      "model_slot": "slot_heavy_vlm",
+      "depends_on": [
+        "tiny_cls"
+      ],
+      "run_if_confidence_below": 0.75,
+      "emitted_confidence": null,
+      "thermal_delta_c": 6.0
+    },
+    {
+      "id": "rag_ctx",
+      "label": "EdgeRAG",
+      "kind": "rag_lookup",
+      "ram_mb": 140,
+      "duration_ms": 5.6,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [
+        "frame_in"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.5
+    },
+    {
+      "id": "fuse_out",
+      "label": "Fuse",
+      "kind": "fusion",
+      "ram_mb": 220,
+      "duration_ms": 4.5,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [
+        "tiny_cls",
+        "heavy_vlm",
+        "rag_ctx"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.7
+    },
+    {
+      "id": "actuate_gpio",
+      "label": "Actuate",
+      "kind": "safety_actuator",
+      "ram_mb": 96,
+      "duration_ms": 2.1,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "fuse_out"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.2
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 59.5,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 1
+  }
+}

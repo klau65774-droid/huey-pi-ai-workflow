@@ -1,0 +1,59 @@
+{
+  "id": "clean_parity_flow",
+  "title": "Clean Parity Flow (Pi 4B Baseline Parity)",
+  "category": "parity",
+  "upstream_ref": "coleifer/huey@7ea73730 parity",
+  "expected_upstream_status": "PASSED",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "mic_in",
+      "label": "MicPCM",
+      "kind": "sensor_ingest",
+      "ram_mb": 96,
+      "duration_ms": 2.5,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.2
+    },
+    {
+      "id": "wake_onnx",
+      "label": "WakeONNX",
+      "kind": "tiny_inference",
+      "ram_mb": 240,
+      "duration_ms": 8.5,
+      "priority": "high",
+      "model_slot": "slot_wake",
+      "depends_on": [
+        "mic_in"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": 0.95,
+      "thermal_delta_c": 1.0
+    },
+    {
+      "id": "led_notify",
+      "label": "GPIO-LED",
+      "kind": "safety_actuator",
+      "ram_mb": 64,
+      "duration_ms": 1.5,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "wake_onnx"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.1
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 54.0,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 1
+  }
+}

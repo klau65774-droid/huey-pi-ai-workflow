@@ -1,0 +1,74 @@
+{
+  "id": "thermal_80c_throttle",
+  "title": "80\u00b0C Thermal Throttle & Safety SLA",
+  "category": "thermal_governor",
+  "upstream_ref": "thermal_zone0 / huey/consumer.py",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "temp_sensor",
+      "label": "SensorPoll",
+      "kind": "sensor_ingest",
+      "ram_mb": 110,
+      "duration_ms": 2.4,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.3
+    },
+    {
+      "id": "bg_reindex",
+      "label": "BgReindex",
+      "kind": "background_index",
+      "ram_mb": 620,
+      "duration_ms": 55.0,
+      "priority": "low",
+      "model_slot": "slot_bg_embed",
+      "depends_on": [
+        "temp_sensor"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 6.5
+    },
+    {
+      "id": "heavy_summary",
+      "label": "LogSummary",
+      "kind": "heavy_inference",
+      "ram_mb": 1120,
+      "duration_ms": 46.0,
+      "priority": "normal",
+      "model_slot": "slot_slm_q4",
+      "depends_on": [
+        "temp_sensor"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 5.5
+    },
+    {
+      "id": "safety_cutoff",
+      "label": "SafetyRelay",
+      "kind": "safety_actuator",
+      "ram_mb": 120,
+      "duration_ms": 2.0,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "temp_sensor"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.2
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 81.5,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 3
+  }
+}

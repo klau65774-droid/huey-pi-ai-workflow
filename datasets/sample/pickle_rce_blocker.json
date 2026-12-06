@@ -1,0 +1,44 @@
+{
+  "id": "pickle_rce_blocker",
+  "title": "Pickle RCE Blocker (huey/serializer.py:31)",
+  "category": "security",
+  "upstream_ref": "huey/serializer.py:5,28,31",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "BLOCKED",
+  "nodes": [
+    {
+      "id": "ingest_payload",
+      "label": "QueueIngest",
+      "kind": "sensor_ingest",
+      "ram_mb": 128,
+      "duration_ms": 3.0,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "dispatch_ai",
+      "label": "EdgeInfer",
+      "kind": "tiny_inference",
+      "ram_mb": 420,
+      "duration_ms": 11.0,
+      "priority": "normal",
+      "model_slot": null,
+      "depends_on": [
+        "ingest_payload"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 57.0,
+    "payload_mode": "raw_pickle_probe",
+    "concurrent_burst": 1
+  }
+}

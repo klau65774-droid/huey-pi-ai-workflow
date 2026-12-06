@@ -1,0 +1,88 @@
+{
+  "id": "sqlite_wal_burst",
+  "title": "SQLite WAL Burst & SD-Card Wear Guard",
+  "category": "storage_resilience",
+  "upstream_ref": "huey/storage.py:851-948",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "burst_1",
+      "label": "Sensor-A",
+      "kind": "sensor_ingest",
+      "ram_mb": 96,
+      "duration_ms": 2.0,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "burst_2",
+      "label": "Sensor-B",
+      "kind": "sensor_ingest",
+      "ram_mb": 96,
+      "duration_ms": 2.0,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "burst_3",
+      "label": "Denoise",
+      "kind": "tiny_inference",
+      "ram_mb": 320,
+      "duration_ms": 7.5,
+      "priority": "normal",
+      "model_slot": "slot_denoise",
+      "depends_on": [
+        "burst_1",
+        "burst_2"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "burst_4",
+      "label": "Anomaly",
+      "kind": "tiny_inference",
+      "ram_mb": 340,
+      "duration_ms": 8.2,
+      "priority": "high",
+      "model_slot": "slot_anomaly",
+      "depends_on": [
+        "burst_3"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "burst_5",
+      "label": "EmitMQTT",
+      "kind": "safety_actuator",
+      "ram_mb": 110,
+      "duration_ms": 2.6,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "burst_4"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 60.0,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 4
+  }
+}

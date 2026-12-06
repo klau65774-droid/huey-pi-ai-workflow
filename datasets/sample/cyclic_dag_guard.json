@@ -1,0 +1,46 @@
+{
+  "id": "cyclic_dag_guard",
+  "title": "Cyclic DAG & Non-Finite JSON DoS Guard",
+  "category": "dos_protection",
+  "upstream_ref": "DAG Cycle + RFC 8259 \u00a76",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "BLOCKED",
+  "nodes": [
+    {
+      "id": "step_a",
+      "label": "Loop-A",
+      "kind": "tiny_inference",
+      "ram_mb": 320,
+      "duration_ms": 10.0,
+      "priority": "normal",
+      "model_slot": null,
+      "depends_on": [
+        "step_b"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    },
+    {
+      "id": "step_b",
+      "label": "Loop-B",
+      "kind": "tiny_inference",
+      "ram_mb": 320,
+      "duration_ms": 10.0,
+      "priority": "normal",
+      "model_slot": null,
+      "depends_on": [
+        "step_a"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.5
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": null,
+    "ambient_temp_c": 56.0,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 1
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "power_loss_recovery",
+  "title": "Power-Loss Task Recovery (huey/storage.py:948)",
+  "category": "durability",
+  "upstream_ref": "huey/storage.py:936-948",
+  "expected_upstream_status": "VULNERABLE",
+  "expected_guard_status": "PASSED",
+  "nodes": [
+    {
+      "id": "ingest",
+      "label": "Ingest",
+      "kind": "sensor_ingest",
+      "ram_mb": 140,
+      "duration_ms": 4.2,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.4
+    },
+    {
+      "id": "tiny_vlm",
+      "label": "TinyVLM",
+      "kind": "tiny_inference",
+      "ram_mb": 680,
+      "duration_ms": 14.8,
+      "priority": "high",
+      "model_slot": "slot_tiny_vlm",
+      "depends_on": [
+        "ingest"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": 0.88,
+      "thermal_delta_c": 2.4
+    },
+    {
+      "id": "fallback_slm",
+      "label": "[Fallback]",
+      "kind": "heavy_inference",
+      "ram_mb": 1780,
+      "duration_ms": 48.0,
+      "priority": "normal",
+      "model_slot": "slot_heavy_slm",
+      "depends_on": [
+        "tiny_vlm"
+      ],
+      "run_if_confidence_below": 0.75,
+      "emitted_confidence": null,
+      "thermal_delta_c": 5.2
+    },
+    {
+      "id": "fuse",
+      "label": "Fuse",
+      "kind": "fusion",
+      "ram_mb": 320,
+      "duration_ms": 6.5,
+      "priority": "high",
+      "model_slot": null,
+      "depends_on": [
+        "tiny_vlm",
+        "fallback_slm"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 1.1
+    },
+    {
+      "id": "actuate",
+      "label": "Actuate",
+      "kind": "safety_actuator",
+      "ram_mb": 120,
+      "duration_ms": 2.8,
+      "priority": "critical",
+      "model_slot": null,
+      "depends_on": [
+        "fuse"
+      ],
+      "run_if_confidence_below": null,
+      "emitted_confidence": null,
+      "thermal_delta_c": 0.3
+    }
+  ],
+  "faults": {
+    "inject_power_loss_at_step": 3,
+    "ambient_temp_c": 64.2,
+    "payload_mode": "strict_json",
+    "concurrent_burst": 1
+  }
+}

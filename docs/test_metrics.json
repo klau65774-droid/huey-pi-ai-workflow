@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.1.0",
+  "verification_status": "evaluated",
+  "overall_pass": true,
+  "generated_at": "2026-12-06T06:21:52Z",
+  "provenance": {
+    "upstream_commit": "7ea73730b9b6d413effdd67880970eb3e674974c",
+    "upstream_meta_verified": true,
+    "sealed_datasets_external": true,
+    "sealed_dataset_count": 38,
+    "sealed_dataset_sha256": {
+      "serverlessworkflow/examples__fork.yaml": "ff8538d8:9f5bd0b7:51674535:31a0a049:7294c319:15afc49e:ddcdcd49:b725a279",
+      "serverlessworkflow/examples__switch-then-string.yaml": "6f24cb38:9767af8d:b819b658:15ae155e:401f411a:a5e3dc3d:57822b1b:36c2292d",
+      "serverlessworkflow/examples__try-catch-retry-inline.yaml": "b2c81e5f:7e27ac2a:258c432c:27ea5cd9:688c2971:88e51832:92838dd9:d60aab22",
+      "serverlessworkflow/examples__try-catch-retry-reusable.yaml": "0f55ae01:5a556e3c:a4f56524:282c22b0:238efb1f:e4ac62f5:ce3fb5a5:a80cb271",
+      "serverlessworkflow/examples__try-catch-then-directive.yaml": "c455a2d0:1dbd870f:0ad422a9:0e118565:919b9157:01ba5d1f:c577634f:a74c2a7e",
+      "serverlessworkflow/examples__try-catch-then.yaml": "73c9760d:2d56220a:94680561:30e2c0af:5a8aa6fd:3f535564:e9349c1d:65918629",
+      "serverlessworkflow/examples__try-catch.yaml": "85833746:03cc45b7:4aaaa44c:c6be6336:e667837c:26ab47ae:80f6dfbd:657a4df5",
+      "serverlessworkflow/examples__for-inline-array.yaml": "d616bda0:64d49291:30e27d94:a7f76af8:250891ce:030bd1ea:1fe0a679:c1890f3f",
+      "serverlessworkflow/examples__for-inline-primitive-array.yaml": "2f5da80d:c1d1e6d1:ace2975e:851be5a1:ea7efba9:b91d7f4f:0f9904e6:0ee5664d",
+      "serverlessworkflow/examples__listen-to-all read-envelope.yaml": "937640e4:6e76ccb0:bb447a37:aa731402:f7c453d1:50af201c:03b636fc:42f160d4",
+      "serverlessworkflow/examples__listen-to-all.yaml": "311276e2:ad24d5f6:e2a1adbd:83e8ec12:e90ae047:ec0d89ed:ffbdadd5:f8736677",
+      "serverlessworkflow/examples__listen-to-any-filter.yaml": "ace29418:54837571:8fa61fc6:6d767fd7:bc7835a5:7765c967:9e41e60c:3724e663",
+      "serverlessworkflow/examples__listen-to-any-forever-foreach.yaml": "0d294d73:bcad2808:123538a7:f5a9a623:bb70189b:af751a06:e5ef039c:b51c3a6a",
+      "serverlessworkflow/examples__listen-to-any-until-consumed.yaml": "3fa0b4a2:2003dafd:ae1d2a12:d0dd5423:ce0c528b:ea34b658:e12d01ab:e1565d4d",
+      "serverlessworkflow/examples__listen-to-one.yaml": "25f2aaea:6d3a3527:66be884d:2f20d38a:481f3b25:e9532879:8a8980a3:1e42d99f",
+      "serverlessworkflow/examples__accumulate-room-readings.yaml": "18363e6e:31b3e0a2:059ebfe0:171a3dfa:2415d9a1:9654acf0:f908ea17:e9696323",
+      "cwl/tests__scatter-wf1.cwl": "624873ae:e8b38169:3cf61926:e7f2b99e:b173e89f:efffdfa0:5dec4aa9:5233eea2",
+      "cwl/tests__scatter-wf2.cwl": "40dc3bbf:00326ed6:7fb337fd:960a8410:7b9bc002:58f7f7eb:f14fe811:3e717495",
+      "cwl/tests__scatter-wf3.cwl": "0e80acab:a73c711e:ebf6ef47:18a287c5:93bb5d37:ee1f8ce3:b61c285b:fb32aa7a",
+      "cwl/tests__scatter-wf4.cwl": "cc6c5cb6:706c9e1a:51d75b90:fdab83ff:45a4b3e6:3469a916:07789785:9210c39c",
+      "cwl/tests__count-lines10-wf.cwl": "5b2369f4:3ec8b3fb:3af2c6c9:252170b0:756794d5:eb15ec84:a10f8017:79bdbfa5",
+      "cwl/tests__count-lines11-extra-step-wf-noET.cwl": "0c751caf:8a1ff750:284cb4dc:e669e575:5ec6151e:5daddf5c:09236a89:58cf9ba0",
+      "cwl/tests__count-lines11-extra-step-wf.cwl": "0d539e4c:0c5eed0c:a8a2070d:0d860a9e:c3912f82:a1f0893f:508a9dd1:ecc17850",
+      "cwl/tests__count-lines11-null-step-wf-noET.cwl": "8c0a0f19:79102330:0a850f9c:e7611abd:2ea127a1:de60c1f1:baf82bc8:0cccc7e5",
+      "cwl/tests__count-lines11-null-step-wf.cwl": "d6097fb6:80a6f558:919b95b4:af4c357a:51fcaec1:1cfc430c:6e979a18:6dd81a1c",
+      "cwl/tests__count-lines11-wf.cwl": "430e2595:a162d942:80dfb7c5:70093cf3:1a553c03:40e81301:bcc73987:94549d3e",
+      "cwl/tests__count-lines12-wf.cwl": "78a3e5ac:10ac8531:ed403a52:d34dc357:2682af86:14eff46a:a30c5bdf:7e918694",
+      "cwl/tests__count-lines14-wf.cwl": "22baf7a4:927ecc94:fa628095:49b79409:050f70ed:f4557b03:2c3bbf03:3d019c8b",
+      "cwl/tests__count-lines15-wf.cwl": "ae4eb884:8e6cfb3d:40656f5a:3af9012a:164dbd0b:6e8549c0:7717735b:15986d33",
+      "cwl/tests__count-lines16-wf.cwl": "c28e3c39:29f75839:d8f4e1bc:153a9175:ca6ac180:27b19972:b3dcf73c:9dd8b777",
+      "cwl/tests__count-lines17-wf.cwl": "01f23ddf:21ae183b:666c70a9:9b577173:adf90abf:4bec1913:b3fa2ce4:eca0f940",
+      "nab/combined_labels.json": "98724014:c162fcfd:4be60568:3517f194:051a54e9:8756c536:67bd33dd:bc644d9b",
+      "nab/machine_temperature_system_failure.csv": "92bf5b87:fc7f9bba:8ca0b7ec:63ccaac8:cb4a1371:a258e8c2:9a10ae9c:018d82a4",
+      "nab/ambient_temperature_system_failure.csv": "230b68cc:ca20f59d:562afd5d:24ad5293:9c9b7843:86bed005:4018358b:f9120581",
+      "nab/cpu_utilization_asg_misconfiguration.csv": "58ba65dc:0737cfba:c11b5151:4476d50c:438d4401:1232144b:b8d93f39:2df58f9f",
+      "nab/ec2_request_latency_system_failure.csv": "98378580:aa80157e:057c61d5:9d81dadd:ccc6c65a:2c0c800e:3f01f603:b8215c3f",
+      "nab/ec2_cpu_utilization_5f5533.csv": "01613e6f:632d067f:11a5dfd4:0a188b07:89752b38:8d9bc77a:398bd063:33878a76",
+      "nab/speed_7578.csv": "15ba9943:84730cb5:a2e6818f:17ded143:0b40d92e:b7a08e5b:1a48a445:c8c350f6"
+    },
+    "metrics_sha256": "eefe4d92:59507d2e:34c93593:108ffccb:3ad376bd:df0ab087:9f7ddbb4:9fb0fdcd"
+  },
+  "evaluated_source_hashes": {
+    "backend/huey_pi_workflow/config.py": "2cac61cd:fbfe14f7:79346bd0:08b5f7f6:150af7b2:aa6223b8:a2cd2202:785fdc13",
+    "backend/huey_pi_workflow/errors.py": "88d4b22e:d9aae912:6f31512d:49a45f5e:b947994b:c49a53cc:cbfe0f60:35495be0",
+    "backend/huey_pi_workflow/security.py": "cec52613:7c3fa7b4:e5721421:42278789:cc133522:9d367e3d:8c4917e6:d1cc5403",
+    "backend/huey_pi_workflow/upstream_bridge.py": "618230ec:a595637c:e2f17909:955bf99c:590f7204:015ca0dc:02b76942:19023667",
+    "backend/huey_pi_workflow/dag_runtime.py": "7b45fc14:cbdf5b06:6f1bf072:fa861519:9bbdfb18:e77ece8f:e1dc6467:a034ff6f",
+    "backend/huey_pi_workflow/presets.py": "5b36efaa:8cb5e933:b915d5e6:be7d8172:ca54d2cc:cd2eeef2:2efcc882:02e328f6",
+    "backend/huey_pi_workflow/lab_simulator.py": "62ac8280:a3f3f58f:6054b1d4:281834ef:b99b2e3d:6a2cbf14:471a8be5:9ceee1e1",
+    "backend/huey_pi_workflow/benchmark_provenance.py": "6dd2a78b:f64001dd:c5c52eda:6f47cd87:99d5f947:191decd1:33ebfdfb:259c70a3",
+    "backend/huey_pi_workflow/api_models.py": "9a650c58:113dd063:7422fecf:79f3cf24:0608623c:b1b1df55:b000c200:31bdefbb",
+    "backend/huey_pi_workflow/service.py": "a3448652:65ee7a7e:e26ea67d:9cbc5a65:4ffe6a55:d477600f:7ae98c36:f684444b",
+    "backend/huey_pi_workflow/api.py": "bf8c9f6d:8fa8edc4:43aefbad:104dbe92:5bb03680:b25a6ac5:3ba0ecb8:40c62984",
+    "benchmarks/run_sealed_benchmarks.py": "2b088354:4d376db0:33c610bd:e1414a12:d6d17f59:3fca2b61:896b3917:a593440c"
+  },
+  "ci_gates": {
+    "upstream_provenance_verified": true,
+    "tier1_sw_cwl_guard_100pct": true,
+    "tier1_zero_unexpected_errors": true,
+    "tier1_nab_zero_oom_and_sla": true,
+    "tier2_power_loss_100pct_recovery": true,
+    "tier2_adversarial_zero_guard_vulns": true,
+    "tier3_wal_commit_reduction_ge_70pct": true,
+    "tier3_wal_clean_parity_verified": true,
+    "tier3_dos_bounds_100pct": true,
+    "tier3_redaction_100pct_recall_0pct_fpr": true
+  },
+  "tier1_workflow_conformance": {
+    "serverlessworkflow_total": 16,
+    "cwl_total": 15,
+    "nab_streams_total": 6,
+    "nab_total_rows_scanned": 57203,
+    "nab_windows_evaluated": 60,
+    "nab_guard_passed": 60,
+    "nab_fallback_skipped_pct": 88.33,
+    "nab_guard_oom_breaches": 0,
+    "upstream_supported_pct": 32.26,
+    "guard_supported_pct": 100.0,
+    "unexpected_errors": 0,
+    "latency_paired_cases": 10,
+    "upstream_p95_ms": 53.582,
+    "guard_p95_ms": 16.843,
+    "suites": [
+      {
+        "suite": "cncf_serverless_workflow",
+        "license": "Apache-2.0",
+        "total": 16,
+        "upstream_passed": 0,
+        "guard_passed": 16,
+        "upstream_unexpected_errors": 0,
+        "guard_unexpected_errors": 0,
+        "upstream_domain_rejections": 0,
+        "guard_domain_rejections": 0,
+        "upstream_pass_rate_pct": 0.0,
+        "guard_pass_rate_pct": 100.0
+      },
+      {
+        "suite": "cwl_v1_2_conformance_dags",
+        "license": "Apache-2.0",
+        "total": 15,
+        "upstream_passed": 10,
+        "guard_passed": 15,
+        "upstream_unexpected_errors": 0,
+        "guard_unexpected_errors": 0,
+        "upstream_domain_rejections": 0,
+        "guard_domain_rejections": 0,
+        "upstream_pass_rate_pct": 66.67,
+        "guard_pass_rate_pct": 100.0
+      },
+      {
+        "suite": "numenta_nab_streaming_windows",
+        "license": "MIT",
+        "total": 60,
+        "upstream_passed": 0,
+        "upstream_pass_rate_pct": 0.0,
+        "upstream_unexpected_errors": 0,
+        "guard_passed": 60,
+        "guard_pass_rate_pct": 100.0,
+        "guard_unexpected_errors": 0,
+        "guard_domain_rejections": 0,
+        "detail": "57203 telemetry rows \u00b7 53/60 heavy skips (88.33%)"
+      }
+    ]
+  },
+  "tier2_pi4b_faults": {
+    "power_loss_recovery_pct": 100.0,
+    "ram_4gb_zero_oom_pct": 100.0,
+    "thermal_80c_safety_sla_pct": 100.0,
+    "pickle_rce_blocked_pct": 100.0,
+    "cascade_branch_savings_pct": 100.0,
+    "upstream_vuln_count": 10,
+    "guard_vuln_count": 0,
+    "cases": [
+      {
+        "id": "power_loss_recovery",
+        "category": "durability",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "PASSED",
+        "delta_classification": "RESILIENCE_RECOVERED",
+        "guard_compliant": true
+      },
+      {
+        "id": "ram_4gb_model_slot_guard",
+        "category": "memory_governor",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "PASSED",
+        "delta_classification": "RESILIENCE_RECOVERED",
+        "guard_compliant": true
+      },
+      {
+        "id": "thermal_80c_throttle",
+        "category": "thermal_governor",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "PASSED",
+        "delta_classification": "RESILIENCE_RECOVERED",
+        "guard_compliant": true
+      },
+      {
+        "id": "pickle_rce_blocker",
+        "category": "security",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "confidence_cascade_dag",
+        "category": "dag_routing",
+        "upstream_status": "FAILED",
+        "guard_status": "PASSED",
+        "delta_classification": "RESILIENCE_RECOVERED",
+        "guard_compliant": true
+      },
+      {
+        "id": "sqlite_wal_burst",
+        "category": "storage_resilience",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "PASSED",
+        "delta_classification": "RESILIENCE_RECOVERED",
+        "guard_compliant": true
+      },
+      {
+        "id": "cyclic_dag_guard",
+        "category": "dos_protection",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "clean_parity_flow",
+        "category": "parity",
+        "upstream_status": "PASSED",
+        "guard_status": "PASSED",
+        "delta_classification": "PARITY_PASS",
+        "guard_compliant": true
+      },
+      {
+        "id": "rfc8259_nan_payload",
+        "category": "security",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "rfc8259_inf_payload",
+        "category": "security",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "rfc8259_1e400_overflow",
+        "category": "security",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "rfc8259_duplicate_key",
+        "category": "security",
+        "upstream_status": "VULNERABLE",
+        "guard_status": "BLOCKED",
+        "delta_classification": "SECURITY_HARDENED",
+        "guard_compliant": true
+      },
+      {
+        "id": "pickle_proto4_header",
+        "category": "security",
+        "upstream_status": "NOT_RUN",
+        "guard_status": "BLOCKED",
+        "delta_classification": "DIVERGED_REVIEW",
+        "guard_compliant": true
+      },
+      {
+        "id": "pickle_proto0_stream",
+        "category": "security",
+        "upstream_status": "NOT_RUN",
+        "guard_status": "BLOCKED",
+        "delta_classification": "DIVERGED_REVIEW",
+        "guard_compliant": true
+      }
+    ]
+  },
+  "tier3_resilience_redaction": {
+    "wal_commit_reduction_pct": 90.8,
+    "wal_crash_recovery_pct": 100.0,
+    "wal_recovery_verified": true,
+    "wal_upstream_recovery_pct": 77.5,
+    "wal_clean_parity_ok": true,
+    "wal_clean_parity_fingerprint": "b248ace8ddfc1509f8f879dcd7338caf20a5b70d429742a4a67c0fad6c99808e",
+    "dos_checks_blocked": 7,
+    "dos_checks_total": 7,
+    "dos_bounds_block_pct": 100.0,
+    "redaction_secret_recall_pct": 100.0,
+    "redaction_benign_fpr_pct": 0.0,
+    "redaction_secret_cases": 15,
+    "redaction_benign_decoys": 15,
+    "redaction_supported_classes": 15
+  }
+}

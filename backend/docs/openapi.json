@@ -1,0 +1,2464 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "huey-pi-ai-workflow API",
+    "description": "Durable Raspberry Pi 4B (4GB RAM) embedded AI workflow DAG runtime, 4GB model-slot & thermal governor, and forensic console built on unmodified coleifer/huey.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Get Meta",
+        "operationId": "get_meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/presets": {
+      "get": {
+        "tags": [
+          "inspector"
+        ],
+        "summary": "List Presets",
+        "operationId": "list_presets_api_v1_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetsListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inspect/preset": {
+      "post": {
+        "tags": [
+          "inspector"
+        ],
+        "summary": "Inspect Preset",
+        "operationId": "inspect_preset_api_v1_inspect_preset_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectPresetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Preset not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inspect/custom": {
+      "post": {
+        "tags": [
+          "inspector"
+        ],
+        "summary": "Inspect Custom",
+        "operationId": "inspect_custom_api_v1_inspect_custom_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectCustomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lab/simulate": {
+      "post": {
+        "tags": [
+          "lab"
+        ],
+        "summary": "Simulate Lab",
+        "operationId": "simulate_lab_api_v1_lab_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabSimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSimulateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Pi 4B simulation policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/audit": {
+      "post": {
+        "tags": [
+          "security"
+        ],
+        "summary": "Security Audit",
+        "operationId": "security_audit_api_v1_security_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecurityAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityAuditResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Audit replay cache capacity exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "tags": [
+          "benchmarks"
+        ],
+        "summary": "Get Benchmarks",
+        "operationId": "get_benchmarks_api_v1_benchmarks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarksResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Domain validation or policy error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body or field exceeds hard ceiling",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BenchmarkProvenanceModel": {
+        "properties": {
+          "upstream_commit": {
+            "type": "string",
+            "title": "Upstream Commit"
+          },
+          "upstream_meta_verified": {
+            "type": "boolean",
+            "title": "Upstream Meta Verified"
+          },
+          "sealed_datasets_external": {
+            "type": "boolean",
+            "title": "Sealed Datasets External"
+          },
+          "sealed_dataset_count": {
+            "type": "integer",
+            "title": "Sealed Dataset Count",
+            "default": 0
+          },
+          "metrics_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics Sha256"
+          },
+          "source_hashes_verified": {
+            "type": "boolean",
+            "title": "Source Hashes Verified",
+            "default": false
+          },
+          "drifted_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Drifted Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "upstream_commit",
+          "upstream_meta_verified",
+          "sealed_datasets_external"
+        ],
+        "title": "BenchmarkProvenanceModel"
+      },
+      "BenchmarksResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "pending"
+            ],
+            "title": "Status"
+          },
+          "verification_status": {
+            "type": "string",
+            "title": "Verification Status",
+            "default": "pending"
+          },
+          "overall_pass": {
+            "type": "boolean",
+            "title": "Overall Pass",
+            "default": false
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "ci_gates": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Ci Gates"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BenchmarkProvenanceModel"
+          },
+          "tier1_workflow_conformance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tier1ConformanceModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tier2_pi4b_faults": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tier2Pi4BFaultsModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tier3_resilience_redaction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tier3ResilienceRedactionModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "provenance"
+        ],
+        "title": "BenchmarksResponse"
+      },
+      "CustomNodeModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Kind",
+            "default": "tiny_inference"
+          },
+          "ram_mb": {
+            "type": "integer",
+            "maximum": 8192.0,
+            "minimum": 16.0,
+            "title": "Ram Mb",
+            "default": 256
+          },
+          "duration_ms": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.1,
+            "title": "Duration Ms",
+            "default": 12.0
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "normal",
+              "low"
+            ],
+            "title": "Priority",
+            "default": "normal"
+          },
+          "model_slot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Slot"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Depends On"
+          },
+          "run_if_confidence_below": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run If Confidence Below"
+          },
+          "emitted_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emitted Confidence"
+          },
+          "thermal_delta_c": {
+            "type": "number",
+            "maximum": 25.0,
+            "minimum": 0.0,
+            "title": "Thermal Delta C",
+            "default": 1.2
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "CustomNodeModel"
+      },
+      "DagStageModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "ram_mb": {
+            "type": "integer",
+            "title": "Ram Mb"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "status",
+          "ram_mb",
+          "detail"
+        ],
+        "title": "DagStageModel"
+      },
+      "DiffSummaryModel": {
+        "properties": {
+          "verdict_changed": {
+            "type": "boolean",
+            "title": "Verdict Changed"
+          },
+          "delta_classification": {
+            "type": "string",
+            "enum": [
+              "SECURITY_HARDENED",
+              "RESILIENCE_RECOVERED",
+              "POLICY_ENFORCED",
+              "PARITY_PASS",
+              "PARITY_BLOCK",
+              "DIVERGED_REVIEW"
+            ],
+            "title": "Delta Classification"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "latency_delta_ms": {
+            "type": "number",
+            "title": "Latency Delta Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict_changed",
+          "delta_classification",
+          "summary",
+          "latency_delta_ms"
+        ],
+        "title": "DiffSummaryModel"
+      },
+      "EngineOutcomeModel": {
+        "properties": {
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Status"
+          },
+          "badge_label": {
+            "type": "string",
+            "title": "Badge Label"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "security_compliant": {
+            "type": "boolean",
+            "title": "Security Compliant"
+          },
+          "reason_code": {
+            "type": "string",
+            "title": "Reason Code"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "error_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Class"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "recovered_pct": {
+            "type": "number",
+            "title": "Recovered Pct"
+          },
+          "oom_breaches": {
+            "type": "integer",
+            "title": "Oom Breaches"
+          },
+          "sqlite_commits": {
+            "type": "integer",
+            "title": "Sqlite Commits"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms"
+          },
+          "logs": {
+            "items": {
+              "$ref": "#/components/schemas/LogEntryModel"
+            },
+            "type": "array",
+            "title": "Logs"
+          },
+          "policy_checks": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyCheckModel"
+            },
+            "type": "array",
+            "title": "Policy Checks"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine",
+          "engine_version",
+          "status",
+          "badge_label",
+          "accepted",
+          "security_compliant",
+          "reason_code",
+          "summary",
+          "recovered_pct",
+          "oom_breaches",
+          "sqlite_commits",
+          "latency_ms",
+          "logs",
+          "policy_checks",
+          "warnings"
+        ],
+        "title": "EngineOutcomeModel"
+      },
+      "ErrorDetailModel": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "detail": {
+            "title": "Detail"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorDetailModel"
+      },
+      "ErrorEnvelopeModel": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetailModel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelopeModel"
+      },
+      "HardwareTelemetryModel": {
+        "properties": {
+          "ram_peak_mb": {
+            "type": "integer",
+            "title": "Ram Peak Mb"
+          },
+          "ram_budget_mb": {
+            "type": "integer",
+            "title": "Ram Budget Mb"
+          },
+          "thermal_c": {
+            "type": "number",
+            "title": "Thermal C"
+          },
+          "thermal_warn_c": {
+            "type": "number",
+            "title": "Thermal Warn C"
+          },
+          "thermal_critical_c": {
+            "type": "number",
+            "title": "Thermal Critical C"
+          },
+          "thermal_state": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "WARN",
+              "CRITICAL"
+            ],
+            "title": "Thermal State"
+          },
+          "sensor_source": {
+            "type": "string",
+            "title": "Sensor Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ram_peak_mb",
+          "ram_budget_mb",
+          "thermal_c",
+          "thermal_warn_c",
+          "thermal_critical_c",
+          "thermal_state",
+          "sensor_source"
+        ],
+        "title": "HardwareTelemetryModel"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "HealthResponse"
+      },
+      "InspectCustomRequest": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/CustomNodeModel"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Nodes"
+          },
+          "inject_power_loss_at_step": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 255.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inject Power Loss At Step"
+          },
+          "ambient_temp_c": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 20.0,
+            "title": "Ambient Temp C",
+            "default": 62.0
+          },
+          "payload_mode": {
+            "type": "string",
+            "enum": [
+              "strict_json",
+              "raw_pickle_probe",
+              "non_finite_json",
+              "deep_json"
+            ],
+            "title": "Payload Mode",
+            "default": "strict_json"
+          },
+          "raw_payload_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Payload Override"
+          },
+          "policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PiResourcePolicyModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nodes"
+        ],
+        "title": "InspectCustomRequest"
+      },
+      "InspectPresetRequest": {
+        "properties": {
+          "preset_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Preset Id"
+          },
+          "policy_overrides": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PiResourcePolicyModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "preset_id"
+        ],
+        "title": "InspectPresetRequest"
+      },
+      "InspectionResponse": {
+        "properties": {
+          "preset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "upstream_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Ref"
+          },
+          "hardware_telemetry": {
+            "$ref": "#/components/schemas/HardwareTelemetryModel"
+          },
+          "dag_stages": {
+            "items": {
+              "$ref": "#/components/schemas/DagStageModel"
+            },
+            "type": "array",
+            "title": "Dag Stages"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/EngineOutcomeModel"
+          },
+          "guard": {
+            "$ref": "#/components/schemas/EngineOutcomeModel"
+          },
+          "diff_summary": {
+            "$ref": "#/components/schemas/DiffSummaryModel"
+          },
+          "redacted_audit_log": {
+            "type": "string",
+            "title": "Redacted Audit Log"
+          },
+          "redactions": {
+            "items": {
+              "$ref": "#/components/schemas/RedactionSpanModel"
+            },
+            "type": "array",
+            "title": "Redactions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "hardware_telemetry",
+          "dag_stages",
+          "upstream",
+          "guard",
+          "diff_summary",
+          "redacted_audit_log",
+          "redactions"
+        ],
+        "title": "InspectionResponse"
+      },
+      "LabSimulateRequest": {
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/ResourceSimConfig"
+          },
+          "wal_durability": {
+            "$ref": "#/components/schemas/WalSimConfig"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LabSimulateRequest"
+      },
+      "LabSimulateResponse": {
+        "properties": {
+          "resource_simulation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Resource Simulation"
+          },
+          "wal_durability_benchmark": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Wal Durability Benchmark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resource_simulation",
+          "wal_durability_benchmark"
+        ],
+        "title": "LabSimulateResponse"
+      },
+      "LogEntryModel": {
+        "properties": {
+          "ts": {
+            "type": "string",
+            "title": "Ts"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ts",
+          "level",
+          "message"
+        ],
+        "title": "LogEntryModel"
+      },
+      "MetaResponse": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "target_hardware": {
+            "type": "string",
+            "title": "Target Hardware"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/UpstreamMetaModel"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/PiHardwareDefaultsModel"
+          },
+          "supported_node_kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Node Kinds"
+          },
+          "preset_count": {
+            "type": "integer",
+            "title": "Preset Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "version",
+          "target_hardware",
+          "upstream",
+          "defaults",
+          "supported_node_kinds",
+          "preset_count"
+        ],
+        "title": "MetaResponse"
+      },
+      "PiHardwareDefaultsModel": {
+        "properties": {
+          "total_ram_mb": {
+            "type": "integer",
+            "title": "Total Ram Mb"
+          },
+          "os_reserve_mb": {
+            "type": "integer",
+            "title": "Os Reserve Mb"
+          },
+          "max_ai_ram_mb": {
+            "type": "integer",
+            "title": "Max Ai Ram Mb"
+          },
+          "effective_ram_budget_mb": {
+            "type": "integer",
+            "title": "Effective Ram Budget Mb"
+          },
+          "thermal_warn_c": {
+            "type": "number",
+            "title": "Thermal Warn C"
+          },
+          "thermal_critical_c": {
+            "type": "number",
+            "title": "Thermal Critical C"
+          },
+          "lease_timeout_seconds": {
+            "type": "number",
+            "title": "Lease Timeout Seconds"
+          },
+          "max_payload_bytes": {
+            "type": "integer",
+            "title": "Max Payload Bytes"
+          },
+          "max_json_depth": {
+            "type": "integer",
+            "title": "Max Json Depth"
+          },
+          "max_dag_nodes": {
+            "type": "integer",
+            "title": "Max Dag Nodes"
+          },
+          "sqlite_busy_timeout_ms": {
+            "type": "integer",
+            "title": "Sqlite Busy Timeout Ms"
+          },
+          "replay_cache_max_entries": {
+            "type": "integer",
+            "title": "Replay Cache Max Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_ram_mb",
+          "os_reserve_mb",
+          "max_ai_ram_mb",
+          "effective_ram_budget_mb",
+          "thermal_warn_c",
+          "thermal_critical_c",
+          "lease_timeout_seconds",
+          "max_payload_bytes",
+          "max_json_depth",
+          "max_dag_nodes",
+          "sqlite_busy_timeout_ms",
+          "replay_cache_max_entries"
+        ],
+        "title": "PiHardwareDefaultsModel"
+      },
+      "PiResourcePolicyModel": {
+        "properties": {
+          "total_ram_mb": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16384.0,
+                "minimum": 512.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Ram Mb"
+          },
+          "os_reserve_mb": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4096.0,
+                "minimum": 256.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Os Reserve Mb"
+          },
+          "max_ai_ram_mb": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 8192.0,
+                "minimum": 256.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Ai Ram Mb"
+          },
+          "thermal_warn_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 95.0,
+                "minimum": 40.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thermal Warn C"
+          },
+          "thermal_critical_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 45.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thermal Critical C"
+          },
+          "lease_timeout_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 3600.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Timeout Seconds"
+          },
+          "max_payload_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 65536.0,
+                "minimum": 256.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Payload Bytes"
+          },
+          "max_json_depth": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 64.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Json Depth"
+          },
+          "max_dag_nodes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 256.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Dag Nodes"
+          },
+          "enable_model_slot_mutex": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enable Model Slot Mutex"
+          },
+          "enable_thermal_backpressure": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enable Thermal Backpressure"
+          },
+          "enable_step_checkpoints": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enable Step Checkpoints"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PiResourcePolicyModel",
+        "description": "All optional fields default to None so omitted values inherit live from Settings."
+      },
+      "PolicyCheckModel": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "target_ref": {
+            "type": "string",
+            "title": "Target Ref"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "label",
+          "target_ref",
+          "status",
+          "detail"
+        ],
+        "title": "PolicyCheckModel"
+      },
+      "PresetSummaryModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "short_label": {
+            "type": "string",
+            "title": "Short Label"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "upstream_ref": {
+            "type": "string",
+            "title": "Upstream Ref"
+          },
+          "expected_upstream_status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Expected Upstream Status"
+          },
+          "expected_guard_status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Expected Guard Status"
+          },
+          "severity_dot": {
+            "type": "string",
+            "enum": [
+              "none",
+              "amber",
+              "rose"
+            ],
+            "title": "Severity Dot"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "short_label",
+          "category",
+          "upstream_ref",
+          "expected_upstream_status",
+          "expected_guard_status",
+          "severity_dot",
+          "summary",
+          "tags"
+        ],
+        "title": "PresetSummaryModel"
+      },
+      "PresetsListResponse": {
+        "properties": {
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/PresetSummaryModel"
+            },
+            "type": "array",
+            "title": "Presets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "presets"
+        ],
+        "title": "PresetsListResponse"
+      },
+      "RedactionOutputModel": {
+        "properties": {
+          "redacted_text": {
+            "type": "string",
+            "title": "Redacted Text"
+          },
+          "sanitized_broker_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanitized Broker Url"
+          },
+          "total_redactions": {
+            "type": "integer",
+            "title": "Total Redactions"
+          },
+          "categories_triggered": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories Triggered"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/RedactionSpanModel"
+            },
+            "type": "array",
+            "title": "Spans"
+          },
+          "supported_classes_count": {
+            "type": "integer",
+            "title": "Supported Classes Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "redacted_text",
+          "total_redactions",
+          "categories_triggered",
+          "spans",
+          "supported_classes_count"
+        ],
+        "title": "RedactionOutputModel"
+      },
+      "RedactionSpanModel": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "original_length": {
+            "type": "integer",
+            "title": "Original Length"
+          },
+          "replacement": {
+            "type": "string",
+            "title": "Replacement"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "start",
+          "end",
+          "original_length",
+          "replacement"
+        ],
+        "title": "RedactionSpanModel"
+      },
+      "ReplayGuardModel": {
+        "properties": {
+          "checked": {
+            "type": "boolean",
+            "title": "Checked"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "replayed": {
+            "type": "boolean",
+            "title": "Replayed"
+          },
+          "recorded": {
+            "type": "boolean",
+            "title": "Recorded"
+          },
+          "seen_count": {
+            "type": "integer",
+            "title": "Seen Count"
+          },
+          "cache_size": {
+            "type": "integer",
+            "title": "Cache Size"
+          },
+          "cache_capacity": {
+            "type": "integer",
+            "title": "Cache Capacity"
+          },
+          "cache_scope": {
+            "type": "string",
+            "const": "audit_sandbox",
+            "title": "Cache Scope",
+            "default": "audit_sandbox"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked",
+          "replayed",
+          "recorded",
+          "seen_count",
+          "cache_size",
+          "cache_capacity",
+          "status"
+        ],
+        "title": "ReplayGuardModel"
+      },
+      "ResourceSimConfig": {
+        "properties": {
+          "workload_count": {
+            "type": "integer",
+            "maximum": 48.0,
+            "minimum": 4.0,
+            "title": "Workload Count",
+            "default": 16
+          },
+          "max_ai_ram_mb": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3072.0,
+                "minimum": 512.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Ai Ram Mb"
+          },
+          "ambient_temp_c": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": 45.0,
+            "title": "Ambient Temp C",
+            "default": 68.0
+          },
+          "thermal_warn_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": 50.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thermal Warn C"
+          },
+          "thermal_critical_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 98.0,
+                "minimum": 55.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thermal Critical C"
+          },
+          "heavy_model_ratio": {
+            "type": "number",
+            "maximum": 0.9,
+            "minimum": 0.1,
+            "title": "Heavy Model Ratio",
+            "default": 0.5
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ResourceSimConfig"
+      },
+      "SecurityAuditRequest": {
+        "properties": {
+          "raw_payload": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Payload"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "log_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Text"
+          },
+          "broker_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Broker Url"
+          },
+          "record_replay": {
+            "type": "boolean",
+            "title": "Record Replay",
+            "default": false
+          },
+          "reset_replay_cache": {
+            "type": "boolean",
+            "title": "Reset Replay Cache",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SecurityAuditRequest"
+      },
+      "SecurityAuditResponse": {
+        "properties": {
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Overall Status"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/SecurityFindingModel"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "serialization_guard": {
+            "$ref": "#/components/schemas/SerializationGuardModel"
+          },
+          "replay_guard": {
+            "$ref": "#/components/schemas/ReplayGuardModel"
+          },
+          "redaction": {
+            "$ref": "#/components/schemas/RedactionOutputModel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overall_status",
+          "risk_score",
+          "findings",
+          "serialization_guard",
+          "replay_guard",
+          "redaction"
+        ],
+        "title": "SecurityAuditResponse"
+      },
+      "SecurityFindingModel": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "target_ref": {
+            "type": "string",
+            "title": "Target Ref"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "target_ref",
+          "severity",
+          "status",
+          "detail"
+        ],
+        "title": "SecurityFindingModel"
+      },
+      "SerializationGuardModel": {
+        "properties": {
+          "checked": {
+            "type": "boolean",
+            "title": "Checked"
+          },
+          "pickle_detected": {
+            "type": "boolean",
+            "title": "Pickle Detected"
+          },
+          "strict_json_valid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strict Json Valid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "BLOCKED",
+              "VULNERABLE",
+              "FAILED",
+              "ERROR"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked",
+          "pickle_detected",
+          "status",
+          "detail"
+        ],
+        "title": "SerializationGuardModel"
+      },
+      "Tier1ConformanceModel": {
+        "properties": {
+          "serverlessworkflow_total": {
+            "type": "integer",
+            "title": "Serverlessworkflow Total"
+          },
+          "cwl_total": {
+            "type": "integer",
+            "title": "Cwl Total"
+          },
+          "nab_streams_total": {
+            "type": "integer",
+            "title": "Nab Streams Total"
+          },
+          "nab_total_rows_scanned": {
+            "type": "integer",
+            "title": "Nab Total Rows Scanned",
+            "default": 0
+          },
+          "nab_windows_evaluated": {
+            "type": "integer",
+            "title": "Nab Windows Evaluated",
+            "default": 0
+          },
+          "nab_guard_passed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nab Guard Passed"
+          },
+          "nab_fallback_skipped_pct": {
+            "type": "number",
+            "title": "Nab Fallback Skipped Pct",
+            "default": 0.0
+          },
+          "nab_guard_oom_breaches": {
+            "type": "integer",
+            "title": "Nab Guard Oom Breaches",
+            "default": 0
+          },
+          "upstream_supported_pct": {
+            "type": "number",
+            "title": "Upstream Supported Pct"
+          },
+          "guard_supported_pct": {
+            "type": "number",
+            "title": "Guard Supported Pct"
+          },
+          "unexpected_errors": {
+            "type": "integer",
+            "title": "Unexpected Errors",
+            "default": 0
+          },
+          "latency_paired_cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Paired Cases"
+          },
+          "upstream_p95_ms": {
+            "type": "number",
+            "title": "Upstream P95 Ms"
+          },
+          "guard_p95_ms": {
+            "type": "number",
+            "title": "Guard P95 Ms"
+          },
+          "suites": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Suites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "serverlessworkflow_total",
+          "cwl_total",
+          "nab_streams_total",
+          "upstream_supported_pct",
+          "guard_supported_pct",
+          "upstream_p95_ms",
+          "guard_p95_ms"
+        ],
+        "title": "Tier1ConformanceModel"
+      },
+      "Tier2Pi4BFaultsModel": {
+        "properties": {
+          "power_loss_recovery_pct": {
+            "type": "number",
+            "title": "Power Loss Recovery Pct"
+          },
+          "ram_4gb_zero_oom_pct": {
+            "type": "number",
+            "title": "Ram 4Gb Zero Oom Pct"
+          },
+          "thermal_80c_safety_sla_pct": {
+            "type": "number",
+            "title": "Thermal 80C Safety Sla Pct"
+          },
+          "pickle_rce_blocked_pct": {
+            "type": "number",
+            "title": "Pickle Rce Blocked Pct"
+          },
+          "cascade_branch_savings_pct": {
+            "type": "number",
+            "title": "Cascade Branch Savings Pct"
+          },
+          "upstream_vuln_count": {
+            "type": "integer",
+            "title": "Upstream Vuln Count"
+          },
+          "guard_vuln_count": {
+            "type": "integer",
+            "title": "Guard Vuln Count"
+          },
+          "cases": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Cases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "power_loss_recovery_pct",
+          "ram_4gb_zero_oom_pct",
+          "thermal_80c_safety_sla_pct",
+          "pickle_rce_blocked_pct",
+          "cascade_branch_savings_pct",
+          "upstream_vuln_count",
+          "guard_vuln_count"
+        ],
+        "title": "Tier2Pi4BFaultsModel"
+      },
+      "Tier3ResilienceRedactionModel": {
+        "properties": {
+          "wal_commit_reduction_pct": {
+            "type": "number",
+            "title": "Wal Commit Reduction Pct"
+          },
+          "wal_crash_recovery_pct": {
+            "type": "number",
+            "title": "Wal Crash Recovery Pct"
+          },
+          "wal_upstream_recovery_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wal Upstream Recovery Pct"
+          },
+          "wal_recovery_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wal Recovery Verified"
+          },
+          "wal_clean_parity_ok": {
+            "type": "boolean",
+            "title": "Wal Clean Parity Ok"
+          },
+          "wal_clean_parity_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wal Clean Parity Fingerprint"
+          },
+          "dos_checks_blocked": {
+            "type": "integer",
+            "title": "Dos Checks Blocked"
+          },
+          "dos_checks_total": {
+            "type": "integer",
+            "title": "Dos Checks Total"
+          },
+          "dos_bounds_block_pct": {
+            "type": "number",
+            "title": "Dos Bounds Block Pct"
+          },
+          "redaction_secret_recall_pct": {
+            "type": "number",
+            "title": "Redaction Secret Recall Pct"
+          },
+          "redaction_benign_fpr_pct": {
+            "type": "number",
+            "title": "Redaction Benign Fpr Pct"
+          },
+          "redaction_secret_cases": {
+            "type": "integer",
+            "title": "Redaction Secret Cases"
+          },
+          "redaction_benign_decoys": {
+            "type": "integer",
+            "title": "Redaction Benign Decoys"
+          },
+          "redaction_supported_classes": {
+            "type": "integer",
+            "title": "Redaction Supported Classes",
+            "default": 15
+          }
+        },
+        "type": "object",
+        "required": [
+          "wal_commit_reduction_pct",
+          "wal_crash_recovery_pct",
+          "wal_clean_parity_ok",
+          "dos_checks_blocked",
+          "dos_checks_total",
+          "dos_bounds_block_pct",
+          "redaction_secret_recall_pct",
+          "redaction_benign_fpr_pct",
+          "redaction_secret_cases",
+          "redaction_benign_decoys"
+        ],
+        "title": "Tier3ResilienceRedactionModel"
+      },
+      "UpstreamMetaModel": {
+        "properties": {
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "copyright": {
+            "type": "string",
+            "title": "Copyright"
+          },
+          "commit": {
+            "type": "string",
+            "title": "Commit"
+          },
+          "short_commit": {
+            "type": "string",
+            "title": "Short Commit"
+          },
+          "vendored_file_count": {
+            "type": "integer",
+            "title": "Vendored File Count"
+          },
+          "provenance_verified": {
+            "type": "boolean",
+            "title": "Provenance Verified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "license",
+          "copyright",
+          "commit",
+          "short_commit",
+          "vendored_file_count",
+          "provenance_verified"
+        ],
+        "title": "UpstreamMetaModel"
+      },
+      "WalSimConfig": {
+        "properties": {
+          "batch_tasks": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 20.0,
+            "title": "Batch Tasks",
+            "default": 120
+          },
+          "crash_rate": {
+            "type": "number",
+            "maximum": 0.5,
+            "minimum": 0.05,
+            "title": "Crash Rate",
+            "default": 0.2
+          },
+          "rounds": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Rounds",
+            "default": 3
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WalSimConfig"
+      }
+    }
+  }
+}
